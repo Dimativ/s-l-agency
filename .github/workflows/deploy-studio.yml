@@ -1,0 +1,44 @@
+name: Deploy Studio
+
+# Publishes the Sanity Studio (s-l-studio/) whenever it changes on main.
+# Needs a Sanity API token with the "Deploy Studio" role, stored as the SANITY_AUTH_TOKEN secret.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 's-l-studio/**'
+      - '.github/workflows/deploy-studio.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-studio
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: s-l-studio
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: s-l-studio/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm run lint
+
+      - name: Deploy
+        run: npx sanity deploy -y
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
