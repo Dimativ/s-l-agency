@@ -1,0 +1,23 @@
+schema: spec-driven
+
+context: |
+  s-l agency website. Sanity Studio lives in s-l-studio
+  (projectId cn2a2trh, dataset production). The Next.js website is in website/.
+  Shared tooling (Prettier, husky, lint-staged) is at the repository root.
+
+  Studio schemas (s-l-studio/schemaTypes):
+    - One type per file, file name = type name; defineType/defineField.
+    - settings/ site-wide documents and seo; objects/ reusable objects; components/ header, footer;
+      pages/<page>/ page singleton + blocks/. Each folder exports a `*Union` array.
+    - Block type names end in `Block`, page singletons in `Page`.
+    - Images use `imageWithAlt` (favicon excepted). Page documents have `seo`, then `blocks`.
+    - Singletons are listed in s-l-studio/structure.ts.
+
+  Git: branch `feat/<name>`, Conventional Commits.
+
+rules:
+  proposal:
+    - State what is out of scope
+    - List every new or changed Sanity schema type
+  tasks:
+    - End with verification tasks (npm run lint at the root, typecheck in the changed package)

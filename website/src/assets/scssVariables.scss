@@ -1,0 +1,39 @@
+// Spacing: everything sits on a 4px grid. space(6) = 24px.
+@function space($n) {
+  @return $n * 4px;
+}
+
+// A size that grows from $min on the 390px frame to $max on the 1440px one. Pass plain numbers of px.
+@function fluid($min, $max) {
+  @return clamp(#{$min}px, calc(#{$min}px + #{$max - $min} * (100vw - 390px) / 1050), #{$max}px);
+}
+
+// the width of the Figma frame: content stops growing here, section backgrounds do not
+$maxWidth: 1440px;
+
+// Breakpoints, desktop first
+$tablet: 1100px;
+$mobile: 767px;
+
+// Layers of the page, lowest to highest
+$zHeader: 10;
+
+$transition: 0.2s ease-out;
+
+@mixin tablet {
+  @media (max-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $mobile) {
+    @content;
+  }
+}
+
+// The padding, not a max-width, centres the content, so the element's background runs edge to edge.
+@mixin container {
+  width: 100%;
+  padding-inline: max(var(--gutter), calc((100% - #{$maxWidth}) / 2 + var(--gutter)));
+}

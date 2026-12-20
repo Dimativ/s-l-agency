@@ -1,0 +1,249 @@
+@use '../../../assets/scssVariables' as *;
+
+.works {
+  @include container;
+  padding-block: var(--section-gap);
+  color: var(--color-white);
+  background: var(--color-ink);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: space(6);
+  margin-bottom: space(10);
+
+  @include mobile {
+    margin-bottom: space(6);
+  }
+}
+
+.meta {
+  display: flex;
+  align-items: flex-end;
+  gap: space(6);
+
+  @include mobile {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+.note {
+  opacity: 0.7;
+}
+
+.underlined {
+  padding-bottom: space(1);
+  border-bottom: 1px solid var(--color-white-50);
+}
+
+.viewAll {
+  color: rgb(255 255 255 / 70%);
+  transition:
+    color $transition,
+    border-color $transition;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-white);
+    border-color: var(--color-white);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--column-gap);
+  list-style: none;
+
+  @include tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: space(2);
+  }
+}
+
+// content gives the height when it is taller than the ratio
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: space(6);
+  grid-column: span 2;
+  aspect-ratio: 448 / 332;
+  overflow: hidden;
+  isolation: isolate;
+  padding: space(6);
+
+  &:first-child {
+    grid-column: span 3;
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+
+  &:nth-child(2),
+  &:nth-child(3) {
+    grid-column: span 3;
+    aspect-ratio: 680 / 332;
+  }
+
+  @include tablet {
+    grid-column: span 1;
+
+    &:first-child,
+    &:nth-child(2),
+    &:nth-child(3) {
+      grid-column: span 1;
+      grid-row: span 1;
+      aspect-ratio: 448 / 332;
+    }
+  }
+
+  @include mobile {
+    padding: space(4);
+
+    &,
+    &:first-child,
+    &:nth-child(2),
+    &:nth-child(3) {
+      aspect-ratio: 1;
+    }
+  }
+}
+
+.stat {
+  @include mobile {
+    &.card {
+      aspect-ratio: 358 / 182;
+    }
+  }
+}
+
+.darkText {
+  color: var(--color-ink);
+}
+
+.image {
+  z-index: -1;
+  object-fit: cover;
+}
+
+// the picture comes closer; projects get their own pages later, hence the pointer already
+.project {
+  cursor: pointer;
+
+  .image {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:has(:focus-visible) .image {
+    transform: scale(1.15);
+  }
+
+  @media (hover: hover) {
+    &:hover .image {
+      transform: scale(1.15);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .image {
+      transition: none;
+    }
+  }
+}
+
+.category {
+  position: relative;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(2);
+}
+
+.description {
+  margin-top: space(2);
+  max-width: 460px;
+}
+
+.stack {
+  text-transform: uppercase;
+}
+
+// the whole card follows the title's link
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.switches {
+  position: absolute;
+  top: space(6);
+  right: space(6);
+  z-index: 1;
+  display: flex;
+  gap: space(2);
+}
+
+.switch {
+  width: 12px;
+  height: 12px;
+  background: none;
+  border: 1px solid currentColor;
+  cursor: pointer;
+
+  &[aria-current='true'] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
+
+.more {
+  grid-column: span 2;
+  color: var(--color-ink);
+  background: var(--color-white);
+
+  @include tablet {
+    grid-column: span 1;
+  }
+}
+
+.moreLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: space(2);
+  height: 100%;
+  min-height: space(10);
+  padding: space(4);
+
+  .underlined {
+    border-color: var(--color-ink);
+  }
+
+  @include mobile {
+    flex-direction: row;
+    padding-block: space(2);
+  }
+}
+
+.moreValue {
+  @include mobile {
+    &.moreValue {
+      font-size: 13px;
+      line-height: 24px;
+    }
+  }
+}

@@ -1,0 +1,170 @@
+@use '../../../assets/scssVariables' as *;
+
+.services {
+  background: var(--color-white);
+}
+
+.head,
+.row {
+  @include container;
+  display: flex;
+  justify-content: space-between;
+  gap: space(8);
+}
+
+.head {
+  align-items: flex-end;
+  padding-block: space(8) space(10);
+  border-bottom: 1px solid var(--color-ink);
+
+  @include mobile {
+    padding-block: space(6);
+  }
+}
+
+.note {
+  opacity: 0.7;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.list {
+  list-style: none;
+}
+
+// The rows stack while the page scrolls: each sticks under the header and the next one slides over
+// it, leaving a strip with the title. Every row sticks at the same place and is shifted down by the
+// strips before it, with a negative margin to make up for the shift, so that at the end the whole
+// stack leaves together. On low screens a row would not fit under the strips, so nothing stacks.
+@media (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+  .list {
+    --strip: 96px;
+    display: flow-root;
+    margin-bottom: calc(var(--count) * var(--strip));
+
+    @include mobile {
+      --strip: 78px;
+    }
+  }
+
+  .list .row {
+    position: sticky;
+    top: var(--header-offset);
+    margin-bottom: calc(-1 * var(--strip));
+    transform: translateY(calc(var(--index) * var(--strip)));
+    // in step with the header sliding in and out
+    transition: top $transition;
+
+    // a row reached with the keyboard comes out from under the others
+    &:has(:focus-visible) {
+      z-index: 1;
+    }
+  }
+}
+
+.row {
+  position: relative;
+  align-items: center;
+  // equal heights, so that the stack leaves as one
+  min-height: 378px;
+  padding-block: space(10);
+  background: var(--color-white);
+
+  & + & {
+    border-top: 1px solid var(--color-ink);
+  }
+
+  &:last-child {
+    border-bottom: 1px solid var(--color-ink);
+  }
+
+  @include mobile {
+    padding-block: space(6);
+  }
+}
+
+.inverted {
+  color: var(--color-white);
+  background: var(--color-ink);
+
+  &:last-child {
+    border-bottom-color: var(--color-white);
+  }
+}
+
+.content {
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  margin-bottom: space(4);
+
+  @include mobile {
+    padding-right: space(8);
+  }
+}
+
+.description {
+  max-width: 515px;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  margin-top: space(10);
+
+  @include mobile {
+    gap: 0;
+    margin-top: space(4);
+  }
+}
+
+.point {
+  display: flex;
+  align-items: baseline;
+
+  dt {
+    width: 216px;
+    flex-shrink: 0;
+  }
+
+  @include mobile {
+    flex-direction: column;
+    padding-block: space(3);
+
+    & + & {
+      border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    }
+  }
+}
+
+.detail::before {
+  content: '— ';
+
+  @include mobile {
+    content: none;
+  }
+}
+
+.arrow {
+  display: flex;
+  font-size: 104px;
+
+  // the whole row follows the link
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  @include mobile {
+    position: absolute;
+    top: space(10);
+    right: var(--gutter);
+    font-size: 20px;
+  }
+}

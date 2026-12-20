@@ -1,0 +1,278 @@
+@use '../../assets/scssVariables' as *;
+
+// the drawer of narrow screens: a quick start and a long settle, shorter on the way back
+$drawer: cubic-bezier(0.32, 0.72, 0, 1);
+$opening: 0.7s;
+$closing: 0.45s;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $zHeader;
+  background: var(--color-white);
+  transition: transform $transition;
+
+  // stays while it is in use from the keyboard or its menu is open
+  &[data-hidden]:not(:has(:focus-visible, [data-menu-open])) {
+    transform: translateY(-100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.row {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(8);
+  padding-block: space(8) space(4);
+
+  @include tablet {
+    gap: space(4);
+    padding-block: space(4) space(2);
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: space(16);
+
+  // the rating goes to the middle of the row, between the logo and the menu button
+  @include tablet {
+    display: contents;
+  }
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.5;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  @include mobile {
+    font-size: 18px;
+  }
+}
+
+.rating {
+  @include mobile {
+    // next to the logo, as in Figma, rather than in the middle
+    margin-inline: space(5) auto;
+  }
+}
+
+.rating:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ratingText {
+  white-space: nowrap;
+
+  @include mobile {
+    font-size: 12px;
+  }
+}
+
+.star {
+  color: var(--color-accent);
+}
+
+.shortLabel {
+  display: none;
+
+  @include mobile {
+    display: inline;
+  }
+}
+
+.fullLabel {
+  @include mobile {
+    display: none;
+  }
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: space(16);
+
+  @include tablet {
+    display: none;
+  }
+}
+
+.links {
+  display: flex;
+  gap: space(8);
+  list-style: none;
+}
+
+.cta {
+  padding-block: space(2);
+}
+
+.menu {
+  display: none;
+
+  @include tablet {
+    display: block;
+  }
+}
+
+.menuButton {
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  min-width: 48px;
+  min-height: 40px;
+  // a larger touch target that does not make the header taller
+  margin-block: space(-2);
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+// the two faces of the button share one cell
+.menuLabel,
+.menuClose {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.5s $drawer;
+}
+
+.menuClose {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+.open .menuLabel {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.open .menuClose {
+  opacity: 1;
+  transform: none;
+}
+
+// hangs from the bottom edge of the header
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  // stays until the drawer is back under the header
+  visibility: hidden;
+  transition: visibility 0s $closing;
+}
+
+.open .panel {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100dvh;
+  background: rgb(15 15 15 / 95%);
+  opacity: 0;
+  transition: opacity $closing ease-out;
+}
+
+.open .overlay {
+  opacity: 1;
+  transition-duration: $opening;
+}
+
+// the window the drawer comes through, so that it slides out from under the header, not over it
+.drawer {
+  position: relative;
+  overflow: clip;
+  // lets a tap beside the moving drawer reach the overlay
+  pointer-events: none;
+}
+
+.panelContent {
+  // leaves room for the header, so a long menu scrolls on a low screen
+  max-height: calc(100dvh - #{space(15)});
+  overflow-y: auto;
+  pointer-events: auto;
+  background: var(--color-white);
+  border-top: 0.5px solid var(--color-ink);
+  transform: translateY(-100%);
+  transition: transform $closing $drawer;
+}
+
+.open .panelContent {
+  transform: none;
+  transition-duration: $opening;
+}
+
+.panelLinks {
+  padding-top: space(8);
+  list-style: none;
+
+  li:not(:last-child) {
+    margin-bottom: space(6);
+    border-bottom: 0.5px solid var(--color-ink-30);
+  }
+}
+
+.panelLink {
+  display: block;
+  padding: 0 var(--gutter) space(4);
+  // follows the drawer a moment later, one link after another
+  opacity: 0;
+  transform: translateY(-24px);
+  transition:
+    opacity $closing ease-out,
+    transform $closing $drawer;
+
+  .open & {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.08s + var(--index) * 0.05s);
+    transition-duration: 0.5s, $opening;
+  }
+}
+
+.panelCta {
+  display: flex;
+  align-items: center;
+  min-height: 104px;
+  padding: space(4) var(--gutter);
+  color: var(--color-white);
+  background: var(--color-ink);
+  border-bottom: 1px solid var(--color-white);
+  transition:
+    color $transition,
+    background-color $transition;
+
+  &:hover,
+  &:active {
+    color: var(--color-ink);
+    background: var(--color-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuLabel,
+  .menuClose,
+  .panel.panel,
+  .overlay.overlay,
+  .panelContent.panelContent,
+  .panelLink.panelLink {
+    transition: none;
+  }
+}

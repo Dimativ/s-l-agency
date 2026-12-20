@@ -1,0 +1,4 @@
+{
+  "*.{js,mjs,ts,jsx,tsx}": ["biome lint --write --no-errors-on-unmatched", "prettier --write"],
+  "*.{css,scss}": "prettier --write"
+}

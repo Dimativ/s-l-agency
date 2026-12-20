@@ -1,0 +1,12 @@
+// both in one cell, the final value invisible
+.countUp {
+  display: inline-grid;
+
+  > span {
+    grid-area: 1 / 1;
+  }
+}
+
+.final {
+  opacity: 0;
+}

@@ -1,0 +1,193 @@
+@use '../../assets/scssVariables' as *;
+
+%display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+%sans {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  overflow-wrap: break-word;
+}
+
+%sansTitle {
+  @extend %sans;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+%small {
+  @extend %sans;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.h1 {
+  @extend %display;
+  // read by the Accent component
+  --accent-weight: 700;
+  font-size: var(--size-h1);
+  line-height: 1.04;
+  letter-spacing: -3px;
+
+  @include mobile {
+    line-height: 1;
+  }
+}
+
+.h2 {
+  @extend %display;
+  font-size: var(--size-h2);
+  line-height: 1;
+  letter-spacing: -0.015em;
+
+  @include mobile {
+    letter-spacing: -0.02em;
+  }
+}
+
+.h3 {
+  @extend %sansTitle;
+  font-size: var(--size-h3);
+  line-height: 38px;
+  letter-spacing: -0.5px;
+}
+
+.h4 {
+  @extend %sansTitle;
+  font-size: var(--size-h4);
+  line-height: 30px;
+}
+
+// step numbers and result figures
+.figure {
+  @extend %sansTitle;
+  font-size: var(--size-figure);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+
+  @include mobile {
+    line-height: 0.95;
+  }
+}
+
+// the large social links
+.rowTitle {
+  @extend %sansTitle;
+  font-size: var(--size-row-title);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+
+  @include mobile {
+    line-height: 0.95;
+  }
+}
+
+.ticker {
+  @extend %display;
+  font-weight: 500;
+  font-size: var(--size-ticker);
+  line-height: 64px;
+  letter-spacing: -0.015em;
+
+  @include mobile {
+    font-weight: 300;
+    line-height: 38px;
+    letter-spacing: -0.5px;
+  }
+}
+
+.quote {
+  font-family: var(--font-serif);
+  // at this size Figma draws the cut that matches the font size, unlike the headings
+  font-variation-settings: 'opsz' 24;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 38px;
+  letter-spacing: -0.015em;
+
+  @include mobile {
+    line-height: 30px;
+    letter-spacing: 0;
+  }
+}
+
+.lead {
+  @extend %sans;
+  font-size: var(--size-lead);
+  line-height: 26px;
+
+  @include mobile {
+    line-height: 22px;
+  }
+}
+
+.body {
+  @extend %sans;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.nav {
+  @extend %sans;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+// the links of the mobile menu
+.menu {
+  @extend %sans;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 32px;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+}
+
+.label {
+  @extend %small;
+  font-weight: 500;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+
+.caption {
+  @extend %small;
+  line-height: 18px;
+}
+
+.button {
+  @extend %small;
+  font-weight: 700;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+.marquee {
+  @extend %sans;
+  font-size: 13px;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+.color-inherit {
+  color: inherit;
+}
+
+.color-ink {
+  color: var(--color-ink);
+}
+
+.color-white {
+  color: var(--color-white);
+}
+
+.color-accent {
+  color: var(--color-accent);
+}

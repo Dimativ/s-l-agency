@@ -1,0 +1,8 @@
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-variation-settings: var(--serif-optical-size);
+  // the h1 variant of Typography sets it to bold
+  font-weight: var(--accent-weight, 400);
+  text-transform: none;
+}

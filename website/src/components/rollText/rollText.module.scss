@@ -1,0 +1,58 @@
+// Flip: the starts are spread over a fixed time whatever the length, so a short title goes letter
+// by letter and a long line does not drag on.
+$turn: 0.3s;
+$spread: 0.45s;
+
+// Slide: one line of text up. In lockstep with the copy of the letter, which is its shadow.
+$line: 1.5em;
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.flip .letter {
+  display: inline-block;
+  transition: transform $turn cubic-bezier(0.45, 0, 0.55, 1)
+    calc(var(--index) / var(--last) * #{$spread});
+}
+
+// the word is the window the letters slide through; the sides leave room for overhanging letters
+.slide {
+  clip-path: inset(0 -0.1em);
+
+  // moved with `top`: a transform would take inline-block letters, which lose their kerning
+  .letter {
+    position: relative;
+    top: 0;
+    text-shadow: 0 $line 0 currentColor;
+    transition: top 0.5s cubic-bezier(0.23, 1, 0.32, 1) calc(var(--index) * 5ms);
+  }
+}
+
+@mixin rolled {
+  .flip .letter {
+    transform: rotateX(-360deg);
+  }
+
+  // in slower and more spread out than back
+  .slide .letter {
+    top: -$line;
+    transition-delay: calc(var(--index) * 15ms);
+    transition-duration: 0.6s;
+  }
+}
+
+// nothing moves for visitors who prefer reduced motion
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global([data-roll]):hover {
+    @include rolled;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-roll]):has(:focus-visible),
+  :global([data-roll]):focus-visible {
+    @include rolled;
+  }
+}

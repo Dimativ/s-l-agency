@@ -1,0 +1,140 @@
+@use '../../../assets/scssVariables' as *;
+
+.testimonials {
+  @include container;
+  padding-block: space(20);
+  background: var(--color-white);
+
+  @include mobile {
+    padding-block: space(8);
+  }
+}
+
+.heading {
+  margin-bottom: space(10);
+
+  @include mobile {
+    margin-bottom: space(6);
+  }
+}
+
+// one page wrapper per mobile screen; on wider ones its cards sit straight in the grid
+.page {
+  display: contents;
+
+  @include mobile {
+    display: flex;
+    flex: 0 0 100%;
+    flex-direction: column;
+    scroll-snap-align: start;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-areas:
+    'quote first stat'
+    'quote second third';
+  grid-template-columns: minmax(0, 484fr) minmax(0, 445fr) minmax(0, 448fr);
+  border: solid var(--color-ink);
+  border-width: 1px 0 0 1px;
+
+  @include tablet {
+    grid-template-areas:
+      'quote quote'
+      'first stat'
+      'second third';
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mobile {
+    display: flex;
+    // the pages reach the screen edges
+    margin-inline: calc(-1 * var(--gutter));
+    border-width: 0;
+  }
+}
+
+.quote,
+.stat,
+.review {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: space(4);
+  padding: space(8) space(6);
+  border: solid var(--color-ink);
+  border-width: 0 1px 1px 0;
+
+  @include mobile {
+    padding: space(6) space(4);
+    border-width: 0 0 1px;
+  }
+}
+
+.quote {
+  grid-area: quote;
+  gap: space(6);
+  padding: space(16) space(8);
+  color: var(--color-white);
+  background: var(--color-ink);
+
+  @include mobile {
+    flex: 1;
+    padding: space(6) space(4);
+  }
+}
+
+.quoteText {
+  white-space: pre-line;
+}
+
+.name {
+  margin-bottom: space(2);
+  font-weight: 500;
+}
+
+.role {
+  opacity: 0.7;
+}
+
+.stat {
+  grid-area: stat;
+  align-items: center;
+  text-align: center;
+
+  @include mobile {
+    align-items: flex-start;
+    gap: space(2);
+    text-align: left;
+  }
+}
+
+.review {
+  gap: space(2);
+  padding-block: space(6);
+
+  blockquote {
+    margin-top: space(2);
+  }
+
+  @include mobile {
+    flex: 1;
+  }
+}
+
+.page:nth-child(2) .review:first-child {
+  grid-area: first;
+}
+
+.page:nth-child(2) .review:last-child {
+  grid-area: second;
+}
+
+.page:nth-child(3) .review {
+  grid-area: third;
+}
+
+.reviewText {
+  font-style: italic;
+}

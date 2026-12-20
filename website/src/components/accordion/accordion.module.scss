@@ -1,0 +1,118 @@
+@use '../../assets/scssVariables' as *;
+
+// quick start, long settle
+$smooth: cubic-bezier(0.65, 0, 0.35, 1);
+
+.item {
+  padding-block: space(6);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+.trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(12);
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  // the space around the title opens the item too
+  &::after {
+    content: '';
+    position: absolute;
+    inset: space(-6) 0 space(-4);
+  }
+}
+
+// a plus of two bars: the sign makes half a turn while the upright shrinks away
+.sign {
+  position: relative;
+  flex: 0 0 24px;
+  height: 24px;
+  transition: transform 0.4s $smooth;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 11px;
+    left: 0;
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.4s $smooth;
+  }
+
+  &::after {
+    transform: rotate(90deg);
+  }
+}
+
+.open .sign {
+  transform: rotate(180deg);
+
+  &::after {
+    transform: rotate(90deg) scaleX(0);
+  }
+}
+
+// the height animates through the grid row: 0fr closed, 1fr open
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  // hidden once closed, so the text leaves the reading order
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.4s $smooth,
+    visibility 0.4s;
+}
+
+.open .panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.25s linear;
+}
+
+.open .inner {
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+
+.body {
+  max-width: 912px;
+  padding-top: space(4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign,
+  .sign::before,
+  .sign::after,
+  .panel,
+  .inner {
+    transition: none;
+  }
+}

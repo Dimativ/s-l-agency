@@ -1,0 +1,42 @@
+@use '../../../assets/scssVariables' as *;
+
+.marquee {
+  overflow: hidden;
+  padding-block: 28px;
+  background: var(--color-white);
+
+  @include mobile {
+    padding-block: 14px;
+  }
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 40s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.copy {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  // the same gap between two copies, so the seam does not show
+  padding-right: 44px;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.separator {
+  font-size: 13px;
+  line-height: 24px;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-25%);
+  }
+}

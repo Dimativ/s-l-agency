@@ -1,0 +1,16 @@
+@use '../../../assets/scssVariables' as *;
+
+.faq {
+  @include container;
+  padding-block: var(--section-gap);
+  color: var(--color-white);
+  background: var(--color-ink);
+}
+
+.list {
+  margin-top: space(10);
+
+  @include mobile {
+    margin-top: space(6);
+  }
+}

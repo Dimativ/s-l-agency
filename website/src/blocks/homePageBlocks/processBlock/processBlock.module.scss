@@ -1,0 +1,148 @@
+@use '../../../assets/scssVariables' as *;
+
+.process {
+  padding-block: var(--section-gap);
+  color: var(--color-white);
+  background: var(--color-ink);
+}
+
+.head,
+.total {
+  @include container;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: space(6);
+  margin-bottom: space(10);
+
+  @include mobile {
+    margin-bottom: space(6);
+  }
+}
+
+.hint {
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+.track {
+  @include container;
+  display: flex;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+  scroll-padding-inline: var(--gutter);
+  cursor: grab;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 304px;
+  justify-content: space-between;
+  gap: space(8);
+  min-height: 592px;
+  overflow: hidden;
+  isolation: isolate;
+  padding: space(10) space(8);
+  border: 1px solid var(--color-white);
+  transition: flex-basis 0.4s ease;
+
+  & + & {
+    border-left: 0;
+  }
+
+  @include mobile {
+    flex-basis: 188px;
+    min-height: 496px;
+    padding: space(4);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.active {
+  flex-basis: 680px;
+
+  @include mobile {
+    flex-basis: calc(100% - #{space(5)});
+  }
+
+  &.withImage {
+    color: var(--color-ink);
+  }
+}
+
+.image {
+  z-index: -1;
+  object-fit: cover;
+}
+
+.number {
+  opacity: 0.5;
+
+  .active & {
+    opacity: 1;
+  }
+}
+
+.duration {
+  position: absolute;
+  top: space(10);
+  right: space(8);
+
+  @include mobile {
+    top: space(4);
+    right: space(4);
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  max-width: 440px;
+}
+
+// the whole card opens the step
+.open {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.outputs {
+  margin-top: space(6);
+}
+
+.total {
+  margin-top: space(6);
+  opacity: 0.7;
+
+  strong {
+    font-weight: 700;
+    font-style: italic;
+  }
+}

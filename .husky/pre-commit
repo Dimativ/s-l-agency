@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# each package runs lint-staged from its own folder, so its own linter is found
+(cd website && npx --no-install lint-staged) || exit 1
+(cd s-l-studio && npx --no-install lint-staged) || exit 1

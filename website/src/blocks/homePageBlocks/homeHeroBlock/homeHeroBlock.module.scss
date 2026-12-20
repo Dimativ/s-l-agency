@@ -1,0 +1,98 @@
+@use '../../../assets/scssVariables' as *;
+
+.hero {
+  @include container;
+  padding-block: space(16) space(10);
+  color: var(--color-white);
+  background: var(--color-ink);
+
+  @include mobile {
+    padding-block: space(8);
+  }
+}
+
+.hero .title {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+
+  // keeps the first line whole down to the mobile breakpoint
+  @include tablet {
+    font-size: min(var(--size-h1), 10.6vw);
+  }
+
+  @include mobile {
+    gap: space(2);
+    font-size: var(--size-h1);
+    // «Design / that sells.» rather than «Design that / sells.»
+    text-wrap: balance;
+  }
+}
+
+.titleBottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: space(6);
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: space(1);
+  }
+}
+
+.titleAccent {
+  color: var(--color-ink);
+  background: var(--color-accent);
+}
+
+// three columns: the text in the first, the showreel in the last
+.details {
+  display: grid;
+  grid-template-areas:
+    'lead . showreel'
+    'links . showreel';
+  grid-template-rows: 1fr auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: space(8) var(--column-gap);
+  margin-top: space(20);
+
+  @include tablet {
+    grid-template-areas:
+      'lead showreel'
+      'links showreel';
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: space(8);
+  }
+
+  @include mobile {
+    grid-template-areas: 'lead' 'showreel' 'links';
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: space(4);
+    margin-top: space(6);
+  }
+}
+
+.lead {
+  grid-area: lead;
+  align-self: end;
+}
+
+.showreel {
+  grid-area: showreel;
+  align-self: end;
+}
+
+.links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(4) space(6);
+
+  @include mobile {
+    flex-direction: column;
+    margin-top: space(2);
+  }
+}

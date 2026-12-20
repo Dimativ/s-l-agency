@@ -1,0 +1,37 @@
+@use '../../assets/scssVariables' as *;
+
+.section {
+  @include container;
+  padding-block: var(--section-gap);
+
+  &[data-tone='dark'] {
+    color: var(--color-white);
+    background: var(--color-ink);
+  }
+}
+
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--column-gap);
+  list-style: none;
+}
+
+.swatch {
+  height: space(20);
+  margin-bottom: space(2);
+  border: 1px solid var(--color-ink-20);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: space(24) minmax(0, 1fr);
+  gap: var(--column-gap);
+  align-items: baseline;
+  padding-block: space(4);
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: space(1);
+  }
+}

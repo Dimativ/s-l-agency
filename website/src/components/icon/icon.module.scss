@@ -1,0 +1,68 @@
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+// arrow, star and sparkle stand in for characters, so they scale with the text
+.arrow {
+  --icon: url('../../assets/icons/arrow.svg');
+  width: 0.778em;
+  height: 0.549em;
+}
+
+.star {
+  --icon: url('../../assets/icons/star.svg');
+  width: 1.045em;
+  height: 0.825em;
+  vertical-align: -0.007em;
+}
+
+.sparkle {
+  --icon: url('../../assets/icons/sparkle.svg');
+  width: 0.92em;
+  height: 0.8em;
+}
+
+.close {
+  --icon: url('../../assets/icons/close.svg');
+  width: 16px;
+  height: 16px;
+}
+
+.play {
+  --icon: url('../../assets/icons/play.svg');
+  width: 14px;
+  height: 16px;
+}
+
+.pause {
+  --icon: url('../../assets/icons/pause.svg');
+  width: 14px;
+  height: 16px;
+}
+
+.playFill {
+  --icon: url('../../assets/icons/playFill.svg');
+  width: 32px;
+  height: 38px;
+}
+
+.pauseFill {
+  --icon: url('../../assets/icons/pauseFill.svg');
+  width: 32px;
+  height: 38px;
+}
+
+.soundOn {
+  --icon: url('../../assets/icons/soundOn.svg');
+  width: 16px;
+  height: 14px;
+}
+
+.soundOff {
+  --icon: url('../../assets/icons/soundOff.svg');
+  width: 16px;
+  height: 14px;
+}

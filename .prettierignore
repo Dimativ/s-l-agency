@@ -1,0 +1,12 @@
+node_modules
+dist
+
+# generated files
+.sanity
+.build
+
+.prettierrc.js
+
+# build output
+.next
+next-env.d.ts

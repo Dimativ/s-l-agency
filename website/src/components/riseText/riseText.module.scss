@@ -1,0 +1,29 @@
+// The word is the window its letters rise into. It reaches past the line for descenders and
+// leaning italics, so nothing is cut off once they are in place.
+.word {
+  display: inline-block;
+  white-space: nowrap;
+  clip-path: inset(-0.15em -0.2em -0.28em);
+}
+
+// moved with `top`, not a transform: that would take inline-block letters, which lose their kerning
+.letter {
+  position: relative;
+  // not auto, which cannot be animated to
+  top: 0;
+  animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--index) * 17ms) both paused;
+
+  @media (scripting: none), (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+:global([data-rise='on']) .letter {
+  animation-play-state: running;
+}
+
+@keyframes rise {
+  from {
+    top: 1.5em;
+  }
+}

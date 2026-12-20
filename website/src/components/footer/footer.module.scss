@@ -1,0 +1,236 @@
+@use '../../assets/scssVariables' as *;
+
+.socials {
+  @include container;
+  padding-block: var(--section-gap);
+  color: var(--color-white);
+  background: var(--color-ink);
+  list-style: none;
+
+  // the rows touch, so the round cursor does not blink between them
+  li + li {
+    border-top: 1px solid var(--color-white-20);
+
+    .social {
+      padding-top: space(6);
+    }
+  }
+
+  li:not(:last-child) .social {
+    padding-bottom: space(6);
+  }
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: space(16);
+  transition: color $transition;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+
+  @include mobile {
+    gap: space(2);
+  }
+}
+
+.prefix {
+  color: var(--color-white);
+}
+
+.socialName {
+  min-width: 0;
+}
+
+.arrow {
+  margin-left: auto;
+  font-size: var(--size-row-title);
+}
+
+.columns {
+  display: grid;
+  grid-template-areas: 'brand nav newsletter details';
+  grid-template-columns: minmax(0, 448fr) minmax(0, 165fr) minmax(0, 493fr) minmax(0, 334fr);
+  max-width: $maxWidth;
+  margin-inline: auto;
+
+  > * {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: space(6);
+    padding: space(6);
+    border: solid var(--color-ink-20);
+    border-width: 0 1px 1px 0;
+  }
+
+  > :last-child {
+    border-right: 0;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+    list-style: none;
+  }
+
+  @include tablet {
+    grid-template-areas:
+      'brand details'
+      'nav newsletter';
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mobile {
+    grid-template-areas: 'brand' 'details' 'nav' 'newsletter';
+    grid-template-columns: minmax(0, 1fr);
+
+    > * {
+      gap: space(4);
+      padding: space(6) space(4);
+      border-color: var(--color-ink);
+      border-width: 0 0 1px;
+    }
+  }
+}
+
+.brand {
+  grid-area: brand;
+
+  .columns > & {
+    padding-left: var(--gutter);
+  }
+}
+
+.nav {
+  grid-area: nav;
+}
+
+.newsletter {
+  grid-area: newsletter;
+}
+
+.details {
+  grid-area: details;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.5;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.links {
+  @include mobile {
+    align-self: stretch;
+
+    li:not(:last-child) {
+      padding-bottom: space(2);
+      border-bottom: 1px solid var(--color-ink-30);
+    }
+  }
+}
+
+.links .navLink {
+  @include mobile {
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 42px;
+  }
+}
+
+.medium {
+  font-weight: 500;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-self: stretch;
+  gap: space(4);
+}
+
+.field {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: space(2);
+  padding-bottom: space(2);
+  border-bottom: 1px solid var(--color-ink-50);
+}
+
+.input {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+.join {
+  min-width: 143px;
+  padding: space(2) space(4);
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--color-ink);
+  cursor: pointer;
+
+  &:hover:enabled {
+    color: var(--color-white);
+    background: var(--color-ink);
+  }
+
+  @include mobile {
+    flex: 1;
+  }
+}
+
+.wordmark {
+  overflow: hidden;
+  padding-block: space(16);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(152px, 27.8vw, 400px);
+  line-height: 0.8;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  @include mobile {
+    padding-block: space(6);
+  }
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 24s linear infinite;
+
+  > span {
+    padding-right: 0.25em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.slash {
+  font-weight: 300;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}

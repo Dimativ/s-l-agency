@@ -1,0 +1,173 @@
+@use '../../assets/scssVariables' as *;
+
+// On mobile the controls and the caption lie on the frame, so the frame alone gives the height.
+.showreel {
+  position: relative;
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: space(4);
+  margin-bottom: space(3);
+
+  @include mobile {
+    display: contents;
+  }
+}
+
+.play,
+.sound {
+  position: relative;
+  display: flex;
+  color: var(--color-white-50);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color $transition;
+
+  // a larger target around a 16px icon, without taking more room in the layout
+  &::after {
+    content: '';
+    position: absolute;
+    inset: space(-3) space(-2);
+  }
+
+  &:hover {
+    color: var(--color-white);
+  }
+
+  @include mobile {
+    position: absolute;
+    color: var(--color-white);
+  }
+}
+
+// the whole frame is the play button on mobile; the icon makes way for the running video
+.play {
+  @include mobile {
+    inset: 0;
+    z-index: 2;
+    align-items: center;
+    justify-content: center;
+
+    &::after {
+      content: none;
+    }
+
+    &[data-playing='true']:not(:focus-visible) .largeIcon {
+      opacity: 0;
+    }
+  }
+}
+
+.sound {
+  @include mobile {
+    top: space(4);
+    right: space(4);
+    z-index: 3;
+  }
+}
+
+.smallIcon {
+  @include mobile {
+    display: none;
+  }
+}
+
+.largeIcon {
+  display: none;
+  transition: opacity $transition;
+
+  @include mobile {
+    display: block;
+  }
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 448 / 212;
+  overflow: hidden;
+  border: 1px solid var(--color-white);
+
+  @include mobile {
+    aspect-ratio: 358 / 280;
+  }
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: space(1);
+  margin-top: space(2);
+  font-size: 13px;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  @include mobile {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    align-items: flex-start;
+    margin: 0;
+    padding: space(4);
+    line-height: 17px;
+  }
+}
+
+.label {
+  @include mobile {
+    font-weight: 600;
+  }
+}
+
+.duration {
+  font-size: 12px;
+  font-weight: 200;
+
+  @include mobile {
+    font-weight: 400;
+  }
+}
+
+// a thin line next to the caption; on mobile a pink bar along the bottom edge of the frame
+.progress {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  margin-left: space(3);
+  background: var(--color-white-50);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-white);
+    transform: scaleX(var(--progress));
+    transform-origin: left;
+  }
+
+  @include mobile {
+    position: absolute;
+    inset: auto 1px 1px;
+    height: 4px;
+    margin: 0;
+
+    &::after {
+      background: var(--color-accent);
+    }
+
+    &[data-has-video='false'] {
+      display: none;
+    }
+  }
+}

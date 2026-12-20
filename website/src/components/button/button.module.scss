@@ -1,0 +1,48 @@
+@use '../../assets/scssVariables' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px space(4);
+  border: 1px solid;
+  text-align: center;
+  transition:
+    color $transition,
+    background-color $transition,
+    border-color $transition;
+}
+
+.solid {
+  color: var(--color-ink);
+  background: var(--color-white);
+  border-color: var(--color-white);
+
+  &:hover,
+  &:active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
+
+.outline {
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+
+  &:hover,
+  &:active {
+    color: var(--color-white);
+    background: var(--color-ink);
+  }
+}
+
+.accent {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+
+  &:hover,
+  &:active {
+    color: var(--color-ink);
+    background: var(--color-accent);
+  }
+}

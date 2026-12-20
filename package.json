@@ -1,0 +1,17 @@
+{
+  "name": "s-l-agency",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "husky",
+    "lint": "npm --prefix website run lint && npm --prefix s-l-studio run lint",
+    "format": "prettier --write \"**/*.{js,mjs,ts,jsx,tsx,css,scss}\""
+  },
+  "devDependencies": {
+    "@trivago/prettier-plugin-sort-imports": "^5.2.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.0",
+    "prettier": "^3.8.3"
+  }
+}
